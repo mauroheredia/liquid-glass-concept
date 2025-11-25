@@ -1,0 +1,148 @@
+/* 🧊 OPTICAL DIFFRACTION GLASS UI
+   Concepto: Cristal grueso, nítido y con refracción de luz.
+   Autor: [Tu Nombre / Usuario]
+*/
+
+:root {
+    /* COLORES BASE */
+    --primary-accent: #007AFF;
+    --text-white: #ffffff;
+    --text-dim: #a1a1aa;
+
+    /* --- FÍSICA DEL CRISTAL --- */
+    
+    /* 1. CUERPO: Casi transparente, gradiente sutil para volumen */
+    --glass-body: linear-gradient(
+        135deg, 
+        rgba(255, 255, 255, 0.1) 0%, 
+        rgba(255, 255, 255, 0.01) 50%, 
+        rgba(255, 255, 255, 0.05) 100%
+    );
+
+    /* 2. SUPERFICIE: Blur mínimo para mantener nitidez (Efecto Lente) */
+    --glass-blur: blur(4px); 
+
+    /* 3. BORDES (DIFRACCIÓN): Luz golpeando desde arriba/izquierda */
+    --border-light: 1px solid rgba(255, 255, 255, 0.7); /* Borde superior brillante */
+    --border-dim: 1px solid rgba(255, 255, 255, 0.2);   /* Borde general */
+
+    /* 4. SOMBRAS (PROFUNDIDAD): Inset shadows simulan el grosor del vidrio */
+    --glass-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.5),           /* Sombra de elevación */
+        inset 0 0 0 1px rgba(255, 255, 255, 0.1), /* Micro borde interno */
+        inset 0 0 20px rgba(255, 255, 255, 0.05); /* Reflejo interno */
+}
+
+/* RESET BÁSICO PARA DEMO */
+body {
+    background: #09090b; /* Fondo oscuro obligatorio para este efecto */
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--text-white);
+}
+
+/* FONDO DE PRUEBA (Para ver la transparencia) */
+.background-element {
+    position: fixed;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, #007AFF 0%, transparent 70%);
+    opacity: 0.4;
+    filter: blur(80px);
+    z-index: -1;
+    animation: float 10s infinite alternate ease-in-out;
+}
+
+/* --- CLASE MAESTRA: OPTICAL CARD --- */
+.optical-card {
+    width: 380px;
+    padding: 40px;
+    border-radius: 24px;
+    
+    /* Aplicando la física del cristal */
+    background: var(--glass-body);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    
+    /* Bordes Diferenciales (Simula luz direccional) */
+    border: var(--border-dim);
+    border-top: var(--border-light);
+    border-left: 1px solid rgba(255, 255, 255, 0.4);
+    
+    box-shadow: var(--glass-shadow);
+    
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* EFECTO DE LUZ PASANTE (SHEEN) */
+.optical-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -150%;
+    width: 100%; height: 100%;
+    background: linear-gradient(
+        90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.2), 
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.6s;
+    pointer-events: none;
+}
+
+/* INTERACCIÓN */
+.optical-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    /* Al levantar, aumentamos el brillo interno */
+    box-shadow: 
+        0 30px 60px rgba(0,0,0,0.8),
+        inset 1px 1px 0px rgba(255,255,255,0.8);
+}
+
+.optical-card:hover::before {
+    left: 150%; /* Pasa el rayo de luz */
+}
+
+/* TIPOGRAFÍA DEMO */
+h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    /* Sombra en texto para legibilidad sin blur fuerte */
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+p {
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+button {
+    background: var(--primary-accent);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 122, 255, 0.4);
+    transition: 0.3s;
+}
+
+button:hover {
+    box-shadow: 0 0 35px rgba(0, 122, 255, 0.7);
+    transform: translateY(-2px);
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(30px, -30px); }
+}
